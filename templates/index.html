@@ -183,5 +183,23 @@ footer {
         </button>
     </form>
 </div>
+<div class="card">
+    <h2>Email / Message Scanner</h2>
+    <p>Paste a suspicious email or message to check for phishing signs.</p>
+
+    <form method="POST">
+        <textarea
+            name="message"
+            rows="6"
+            placeholder="Paste your email or message here..."
+            required
+            style="width:100%; padding:14px; margin:15px 0; background:#07111f; color:white; border:1px solid #00c8ff; border-radius:7px;"
+        ></textarea>
+
+        <button type="submit" name="scan_type" value="message">
+            SCAN EMAIL
+        </button>
+    </form>
+</div>
 </body>
 </html>
