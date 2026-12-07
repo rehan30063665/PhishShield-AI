@@ -150,110 +150,38 @@ footer {
 <body>
 <div class="container">
 
+
 <header>
-<h1>PHISHSHIELD AI</h1>
-<p>AI-Powered Phishing Detection System</p>
-<a href="/history" class="history-btn">VIEW SCAN HISTORY</a>
+    <h1>PHISHSHIELD AI</h1>
+    <p>AI-Powered Phishing Detection System</p>
+    <a href="/history" class="history-btn">VIEW SCAN HISTORY</a>
 </header>
 
 <div class="card">
-<h2>Website URL Scanner</h2>
-<p>Check a website URL for suspicious signs.</p>
+    <h2>Website URL Scanner</h2>
+    <p>Check a website URL for suspicious signs.</p>
 
-<form method="POST" enctype="multipart/form-data">
-<input type="text" name="url"
-placeholder="Enter website URL">
+    <form method="POST">
+        <input type="text" name="url"
+               placeholder="Enter website URL" required>
 
-<button type="submit" name="scan_type" value="url">
-SCAN WEBSITE
-</button>
-</form>
-</div>
-
-</header>
-
-<div class="card">
-<h2>Website URL Scanner</h2>
-<p>Check a website URL for suspicious signs.</p>
-
-<form method="POST" enctype="multipart/form-data">
-<input type="text" name="url"
-placeholder="Enter website URL">
-
-<button type="submit" name="scan_type" value="url">
-SCAN WEBSITE
-</button>
-</form>
+        <button type="submit" name="scan_type" value="url">
+            SCAN WEBSITE
+        </button>
+    </form>
 </div>
 
 <div class="card">
-<h2>File Scanner</h2>
-<p>Upload a file to check its file type.</p>
+    <h2>File Scanner</h2>
+    <p>Upload a file to check its file type.</p>
 
-<form method="POST" enctype="multipart/form-data">
-<input type="file" name="file" required>
+    <form method="POST" enctype="multipart/form-data">
+        <input type="file" name="file" required>
 
-<button type="submit" name="scan_type" value="file">
-SCAN FILE
-</button>
-</form>
+        <button type="submit" name="scan_type" value="file">
+            SCAN FILE
+        </button>
+    </form>
 </div>
-<div class="card">
-<h2>Email / SMS Scanner</h2>
-<p>Paste a suspicious email or SMS message to check for phishing signs.</p>
-
-<form method="POST">
-<textarea name="message" rows="6"
-placeholder="Paste your email or SMS message here..."
-style="width:100%; padding:14px; margin:15px 0; background:#07111f; color:white; border:1px solid #00c8ff; border-radius:7px;"
-></textarea>
-
-<button type="submit" name="scan_type" value="message">
-SCAN MESSAGE
-</button>
-</form>
-</div>
-{% if result %}
-<div class="result">
-<h2>Scan Result</h2>
-
-<h3>{{ result.status }}</h3>
-
-{% if result.risk is defined %}
-{% set score = result.risk|int %}
-
-{% if score >= 60 %}
-{% set risk_class = "dangerous" %}
-{% set fill_class = "dangerous-fill" %}
-{% set risk_label = "DANGEROUS" %}
-{% elif score >= 25 %}
-{% set risk_class = "suspicious" %}
-{% set fill_class = "suspicious-fill" %}
-{% set risk_label = "SUSPICIOUS" %}
-{% else %}
-{% set risk_class = "low" %}
-{% set fill_class = "low-fill" %}
-{% set risk_label = "LOW RISK" %}
-{% endif %}
-
-<h3>Risk Level: <span class="{{ risk_class }}">{{ risk_label }}</span></h3>
-<div class="risk-number {{ risk_class }}">{{ score }} / 100</div>
-
-<div class="meter">
-<div class="meter-fill {{ fill_class }}" style="width: {{ score }}%;"></div>
-</div>
-{% endif %}
-
-{% if result.reasons is defined %}
-<h3>Scan Details:</h3>
-<ul>
-{% for reason in result.reasons %}
-<li>{{ reason }}</li>
-{% endfor %}
-</ul>
-{% endif %}
-</div>
-{% endif %}
-<footer>
-PhishShield AI | Cybersecurity Project
-</footer>
+</body>
+</html>
