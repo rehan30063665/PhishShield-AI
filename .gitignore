@@ -1,0 +1,15 @@
+venv/
+__pycache__/
+*.pyc
+*.pkl
+.env
+
+# Private local data
+*.db
+uploads/
+
+# Backup and test files
+*_backup.py
+*.backup
+testfile.txt
+*_backup.html

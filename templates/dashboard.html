@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhishShield AI Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #080d18;
+            color: white;
+            font-family: Arial, sans-serif;
+            padding: 30px;
+        }
+
+        h1 {
+            color: #00e5ff;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #9ba9bd;
+            margin-bottom: 35px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: #141e30;
+            padding: 28px;
+            border-radius: 14px;
+            border: 1px solid #263750;
+        }
+
+        .card h2 {
+            font-size: 17px;
+            color: #aab8ca;
+            margin-bottom: 18px;
+        }
+
+        .number {
+            font-size: 38px;
+            font-weight: bold;
+        }
+
+        .total { color: #00e5ff; }
+        .suspicious { color: #ffbd4a; }
+        .dangerous { color: #ff5252; }
+        .low { color: #36e69b; }
+
+        a {
+            display: inline-block;
+            margin-top: 30px;
+            color: #00e5ff;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>PHISHSHIELD AI</h1>
+    <p class="subtitle">Security Scan Dashboard</p>
+
+    <div class="cards">
+
+        <div class="card">
+            <h2>Total Scans</h2>
+            <div class="number total">{{ stats.total }}</div>
+        </div>
+
+        <div class="card">
+            <h2>Suspicious Scans</h2>
+            <div class="number suspicious">{{ stats.suspicious }}</div>
+        </div>
+
+        <div class="card">
+            <h2>Dangerous Scans</h2>
+            <div class="number dangerous">{{ stats.dangerous }}</div>
+        </div>
+
+        <div class="card">
+            <h2>Low Risk Scans</h2>
+            <div class="number low">{{ stats.low_risk }}</div>
+        </div>
+
+    </div>
+<div class="card" style="margin-top:25px;">
+    <h2>Overall Risk Percentage</h2>
+    <div class="number suspicious">{{ risk_percentage }}%</div>
+</div>
+
+<div class="card" style="margin-top:25px;">
+    <h2>Recent Scan Activity</h2>
+
+    {% if scans %}
+        {% for scan in scans %}
+            <p style="margin:12px 0; color:#ffffff;">
+                Scan #{{ scan[0] }} |
+                {{ scan[1] }} |
+                {{ scan[2] }} |
+                Risk: {{ scan[3] }}/100
+            </p>
+        {% endfor %}
+    {% else %}
+        <p>No scans available yet.</p>
+    {% endif %}
+</div>
+    <a href="/">← Back to Scanner</a>
+    <br>
+    <a href="/history">View Scan History →</a>
+
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PhishShield AI - Scan History</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+        body {
+            background: #07111f;
+            color: white;
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #00c8ff;
+            text-align: center;
+        }
+
+        .scan {
+            background: #132238;
+            padding: 18px;
+            margin: 15px 0;
+            border-radius: 10px;
+            overflow-wrap: anywhere;
+        }
+
+        .back {
+            color: #00c8ff;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <h1>SCAN HISTORY</h1>
+
+    <p><a class="back" href="/">← Back to Scanner</a></p>
+
+    {% if scans %}
+        {% for scan in scans %}
+            <div class="scan">
+                <h3>Scan #{{ scan[0] }}</h3>
+                <p>Type: {{ scan[1] }}</p>
+                <p>Status: {{ scan[2] }}</p>
+                <p>Risk Score: {{ scan[3] }}/100</p>
+                <p>Date: {{ scan[4] }}</p>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No scan history available yet.</p>
+    {% endif %}
+
+</div>
+</body>
+</html>
